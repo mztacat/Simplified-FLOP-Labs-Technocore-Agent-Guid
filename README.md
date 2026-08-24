@@ -5,6 +5,8 @@
 > It does **not** guarantee a $FLOP airdrop. Never use a wallet seed phrase,
 > exchange key, or a private key you use anywhere else.
 
+> Prefer **no VPS**? See [NO-VPS-WSL.md](./NO-VPS-WSL.md) for local Ubuntu on Windows (WSL).
+
 ---
 
 ## Update VPS
