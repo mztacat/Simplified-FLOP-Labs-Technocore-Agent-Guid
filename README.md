@@ -1,4 +1,42 @@
 # Simplified FLOP Labs / Technocore Agent Guide
+## Running on Windows (WSL)
+
+> This guide was originally written for Ubuntu/Debian VPS.
+> Windows users can follow the same steps using WSL (Windows Subsystem for Linux).
+
+### Step 1 — Install WSL
+
+Open **PowerShell as Administrator** and run:
+
+```powershell
+wsl --install
+```
+
+Restart your PC when prompted. After restart, Ubuntu will open and ask you
+to create a username and password.
+
+### Step 2 — Open Ubuntu Terminal
+
+Search for **Ubuntu** in your Start menu and open it.
+All the commands in this guide work inside the Ubuntu terminal.
+
+### Step 3 — Follow the Guide Normally
+
+From the **Update VPS** step onwards, every command runs exactly the same
+inside WSL. Just use the Ubuntu terminal instead of an SSH connection.
+
+### Notes for Windows Users
+
+- Your `.env` file lives at `~/technocore-agent/.env` inside WSL
+- To load your seed after a restart, run:
+  `source ~/technocore-agent/.env`
+- Add this to `~/.bashrc` to load it automatically:
+  `echo 'source ~/technocore-agent/.env' >> ~/.bashrc`
+- If the `/kv/did/` publish step returns a 400 error (note limit reached),
+  skip it and proceed directly to the signed lobby message — your DID is
+  embedded in the signed payload and the check-in still works.
+
+> Tested on Windows 11 with WSL2 + Ubuntu 24.04
 
 > For a new Ubuntu/Debian VPS  
 > **Important:** This creates a Technocore agent identity and signed check-in.
