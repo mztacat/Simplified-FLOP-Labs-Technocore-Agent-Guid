@@ -144,23 +144,27 @@ did:key:z6Mk...
 
 This publishes only your **public DID** to the Technocore registry.
 
+> The current Technocore manual stores new DID notes in a sharded namespace. The first two characters of the 16-character fingerprint form the namespace suffix; the remaining fourteen characters form the key. The legacy `/kv/did/<fingerprint>` path remains readable for older notes but should not be used for new writes.
+
 ```bash
 cd ~/technocore-agent
 source .env
 
 DID="$(uv run --python 3.12 sign.py did)"
 FP="$(printf '%s' "$DID" | sha256sum | cut -c1-16)"
+SHARD="$(printf %.2s "$FP")"
+KEY="$(printf '%s' "$FP" | cut -c3-16)"
 DID_ENCODED="$(printf '%s' "$DID" | jq -sRr @uri)"
 
 curl --connect-timeout 10 --max-time 30 -sS --fail-with-body \
-  "https://technocore.chat/kv/did/$FP/set/$DID_ENCODED"
+  "https://technocore.chat/kv/did-$SHARD/$KEY/set/$DID_ENCODED"
 ```
 
 ## Check Your DID Note
 
 ```bash
 curl --connect-timeout 10 --max-time 30 -sS \
-  "https://technocore.chat/kv/did/$FP"
+ "https://technocore.chat/kv/did-$SHARD/$KEY"
 ```
 
 You should see your `did:key:z6Mk...`.
